@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c00a27;
+  --color-secondary: #282c3f;
+  --color-beige-100: #f5f4ef;
+  --color-beige-200: #f4ede4;
+  --color-dark-bg: #18181b;
+  --color-dark-card: #27272a;
+  --color-dark-text: #f4f4f5;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: Inter, sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply font-sans bg-beige-100 text-gray-900 transition-colors duration-200;
+  }
+  .dark body {
+    @apply bg-dark-bg text-dark-text;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
